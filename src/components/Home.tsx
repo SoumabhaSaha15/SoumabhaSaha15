@@ -1,16 +1,25 @@
 import { type FC } from "react";
-import { TabIndexes } from "@/utils";
 import { HiDownload } from "react-icons/hi";
 import { useRipple } from "use-ripple-hook";
 
-const DOCX = "https://docs.google.com/document/d/1knazvjDgpXM5M4Ld3-EjeDxfAwL-j6V7/edit?usp=sharing&ouid=116043366224516834437&rtpof=true&sd=true"
+import { TabIndexes } from "@/utils";
+
+const DOCX =
+  "https://docs.google.com/document/d/1knazvjDgpXM5M4Ld3-EjeDxfAwL-j6V7/edit?usp=sharing&ouid=116043366224516834437&rtpof=true&sd=true";
 
 const Home: FC = () => {
-  const [ripple, event] = useRipple({ duration: 200, timingFunction: 'ease-in-out', color: "currentColor" });
+  const [ripple, event] = useRipple({
+    duration: 200,
+    timingFunction: "ease-in-out",
+    color: "currentColor",
+  });
   return (
     <>
       <div className="h-0" id={TabIndexes[0]}></div>
-      <div className="hero min-h-dvh scroll-smooth transition-transform snap-y snap-mandatory" id={TabIndexes[0] + "content"}>
+      <div
+        className="hero min-h-dvh scroll-smooth transition-transform snap-y snap-mandatory"
+        id={TabIndexes[0] + "content"}
+      >
         <div className="hero-content flex-col lg:flex-row">
           <figure className="hover-gallery max-w-60 sm:max-w-72 rounded-2xl">
             <img src="./myImages/picture (3).png" alt="3rd pic" />
@@ -27,7 +36,12 @@ const Home: FC = () => {
               </span>
             </span>
             <p className="py-6">
-              Results-driven CSE graduate with hands-on experience in full-stack web development, modern frontend frameworks, and robust backend architectures. Proficient in React 19, TypeScript, Django REST Framework, Node.js, and .NET Core. Demonstrates a strong foundation in software design, database management, and asynchronous state orchestration. Experienced in developing scalable, decoupled web applications and enterprise services.
+              Results-driven CSE graduate with hands-on experience in full-stack web development,
+              modern frontend frameworks, and robust backend architectures. Proficient in React 19,
+              TypeScript, Django REST Framework, Node.js, and .NET Core. Demonstrates a strong
+              foundation in software design, database management, and asynchronous state
+              orchestration. Experienced in developing scalable, decoupled web applications and
+              enterprise services.
             </p>
             <div className="hover:aura text-accent rounded-full inline-block">
               <a
@@ -39,11 +53,10 @@ const Home: FC = () => {
                 <HiDownload size={20} /> Get resume
               </a>
             </div>
-
           </div>
         </div>
       </div>
     </>
   );
-}
+};
 export default Home;

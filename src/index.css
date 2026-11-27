@@ -12,8 +12,7 @@ html[data-theme] {
 * {
   font-family: "Tomorrow", sans-serif;
   transition-property:
-    color, background-color, border-color, box-shadow, opacity, scale, radius,
-    rotate;
+    color, background-color, border-color, box-shadow, opacity, scale, radius, rotate;
   transition-duration: 0.1s;
   transition-timing-function: linear;
   scroll-behavior: smooth;

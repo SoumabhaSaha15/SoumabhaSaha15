@@ -1,22 +1,17 @@
 import { type FC } from "react";
 import { HiExternalLink } from "react-icons/hi";
+
 import { type Certificate, Certificates, TabIndexes } from "@/utils";
 
 const CertificatePreview: FC<Certificate> = (prop: Certificate) => {
   return (
     <div className="hover:aura text-accent card bg-base-100 image-full w-full max-h-full min-h-full shadow-sm scale-95 hover:scale-100 hover:rotate-3 transition-transform overflow-auto rounded-2xl duration-1750">
       <figure>
-        <img
-          src={prop.preview}
-          alt={prop.name}
-          className="w-full h-full"
-        />
+        <img src={prop.preview} alt={prop.name} className="w-full h-full" />
       </figure>
       <div className="card-body">
         <h2 className="card-title">
-          <div className='badge badge-outline hover:text-primary rounded-full'>
-            {prop.name}
-          </div>
+          <div className="badge badge-outline hover:text-primary rounded-full">{prop.name}</div>
         </h2>
         <p className="p-2">{prop.description}</p>
         <div className="card-actions justify-end">
@@ -27,7 +22,7 @@ const CertificatePreview: FC<Certificate> = (prop: Certificate) => {
       </div>
     </div>
   );
-}
+};
 
 const Certifications: React.FC = () => {
   return (
@@ -37,10 +32,12 @@ const Certifications: React.FC = () => {
         id={TabIndexes[2] + "content"}
         className="px-4 min-h-[calc(100dvh-64px)] grid auto-rows-[33.33dvh] grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 items-center place-items-center"
       >
-        {Certificates.map((item) => <CertificatePreview key={item.name} {...item} />)}
+        {Certificates.map((item) => (
+          <CertificatePreview key={item.name} {...item} />
+        ))}
       </div>
     </>
   );
-}
+};
 
-export default Certifications; 
+export default Certifications;

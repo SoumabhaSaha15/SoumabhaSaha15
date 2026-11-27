@@ -1,11 +1,16 @@
-import { prettifyError } from "zod";
 import { type ReactNode, useState, useEffect } from "react";
-import { ThemeContext, type ThemeOptionsType, ThemeOptionsValidator } from "@/context/theme/ThemeContext";
+import { prettifyError } from "zod";
+
+import {
+  ThemeContext,
+  type ThemeOptionsType,
+  ThemeOptionsValidator,
+} from "@/context/theme/ThemeContext";
 
 const getDefaultTheme = (): ThemeOptionsType => {
   const { success, data } = ThemeOptionsValidator.safeParse(localStorage.getItem("theme"));
   const finalTheme = success ? data : "dark";
-  document.documentElement.setAttribute('data-theme', finalTheme);
+  document.documentElement.setAttribute("data-theme", finalTheme);
   return finalTheme;
 };
 
@@ -13,7 +18,7 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemeOptionsType>(getDefaultTheme);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("theme", theme);
   }, [theme]);
 
@@ -23,9 +28,5 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
     setTheme(data);
   };
 
-  return (
-    <ThemeContext value={{ theme, applyTheme }}>
-      {children}
-    </ThemeContext>
-  );
+  return <ThemeContext value={{ theme, applyTheme }}>{children}</ThemeContext>;
 }

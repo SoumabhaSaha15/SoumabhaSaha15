@@ -1,50 +1,46 @@
 {
   "name": "portfolio",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.8.1",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "tsc -b && vp build",
+    "lint": "vp lint .",
+    "clean": "rm -rf ./dist",
+    "preview": "vp preview",
+    "prepare": "vp config"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "7.0.9",
+    "@tailwindcss/vite": "4.3.5",
+    "axios": "1.21.1",
+    "clsx": "^2.1.1",
+    "oxc-transform-react": "0.156.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.92.0",
+    "react-icons": "^5.7.0",
+    "scrollreveal": "^4.0.9",
+    "tailwind-merge": "3.7.1",
+    "tailwindcss": "4.3.5",
+    "use-ripple-hook": "^2.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/scrollreveal": "^0.0.11",
+    "@vitejs/plugin-react": "6.3.0",
+    "daisyui": "5.8.3",
+    "globals": "17.14.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vite-plus": "catalog:"
+  },
   "engines": {
     "node": ">=24.x"
   },
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "clean": "rm -rf ./dist",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@hookform/resolvers": "^5.9.1",
-    "@tailwindcss/vite": "4.3.3",
-    "axios": "^1.20.0",
-    "clsx": "^2.1.1",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "react-hook-form": "^7.89.0",
-    "react-icons": "^5.7.0",
-    "scrollreveal": "^4.0.9",
-    "tailwind-merge": "^3.7.0",
-    "tailwindcss": "4.3.3",
-    "use-ripple-hook": "^2.0.0",
-    "zod": "^4.6.5"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@rolldown/plugin-babel": "^0.2.4",
-    "@types/node": "^26.6.3",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@types/scrollreveal": "^0.0.11",
-    "@vitejs/plugin-react": "^6.1.1",
-    "babel-plugin-react-compiler": "^1.0.0",
-    "daisyui": "^5.7.47",
-    "eslint": "^10.11.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.7",
-    "globals": "^17.12.0",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.71.0",
-    "vite": "^8.3.1"
-  }
+  "packageManager": "pnpm@12.23.0"
 }

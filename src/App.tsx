@@ -1,18 +1,29 @@
-import Home from "@/components/Home";
-import ScrollReveal from "scrollreveal";
-import Navbar from "@/components/Navbar";
-import { FaGlobe } from "react-icons/fa";
 import { type FC, useEffect } from "react";
+import { FaGlobe } from "react-icons/fa";
+import ScrollReveal from "scrollreveal";
 import { useRipple } from "use-ripple-hook";
-import Projects from "@/components/Projects";
-import Contacts from "@/components/Contacts";
-import { TabIndexes, SocialLinks } from "@/utils";
+
 import Certifications from "@/components/Certifications";
+import Contacts from "@/components/Contacts";
+import Home from "@/components/Home";
+import Navbar from "@/components/Navbar";
+import Projects from "@/components/Projects";
+import { TabIndexes, SocialLinks } from "@/utils";
 
 const App: FC = () => {
   const [ripple, event] = useRipple({ color: "currentColor" });
 
-  useEffect(() => TabIndexes.forEach((ids, index) => ScrollReveal().reveal(`#${ids}content`, { delay: (index + 1) * 100, reset: true, easing: "ease-in-out" })), []);
+  useEffect(
+    () =>
+      TabIndexes.forEach((ids, index) =>
+        ScrollReveal().reveal(`#${ids}content`, {
+          delay: (index + 1) * 100,
+          reset: true,
+          easing: "ease-in-out",
+        }),
+      ),
+    [],
+  );
   return (
     <>
       <Navbar />
@@ -41,26 +52,20 @@ const App: FC = () => {
             href={item.link}
             className="link link-accent"
           >
-            <div
-              className="tooltip tooltip-left rounded-full"
-              data-tip={item.name}
-            >
+            <div className="tooltip tooltip-left rounded-full" data-tip={item.name}>
               <button
                 type="button"
                 aria-label={item.name}
                 className="btn btn-lg btn-circle btn-primary hover:btn-secondary"
               >
-                <item.icon
-                  className="hover:btn-accent-content"
-                  size={24}
-                />
+                <item.icon className="hover:btn-accent-content" size={24} />
               </button>
             </div>
           </a>
         ))}
       </div>
     </>
-  )
-}
+  );
+};
 
-export default App
+export default App;

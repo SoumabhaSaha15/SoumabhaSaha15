@@ -1,5 +1,5 @@
-import { cn } from "@/utils";
 import { useState, useRef, useEffect, type ReactNode } from "react";
+
 import {
   ToastContext,
   ToastOptionsValidator,
@@ -7,6 +7,7 @@ import {
   type ToastVariantType,
   type ToastPositionTuple,
 } from "@/context/toast/ToastContext";
+import { cn } from "@/utils";
 
 interface Toast {
   id: string;
@@ -43,9 +44,9 @@ function ToastProvider({ children }: { children: ReactNode }) {
     const options = validated.success
       ? validated.data
       : {
-        toastPosition: ["toast-start", "toast-middle"] as ToastPositionTuple,
-        toastVariant: "alert-info" as ToastVariantType,
-      };
+          toastPosition: ["toast-start", "toast-middle"] as ToastPositionTuple,
+          toastVariant: "alert-info" as ToastVariantType,
+        };
 
     const id = crypto.randomUUID();
     setToasts((prev) => [...prev, { id, content, options }]);
