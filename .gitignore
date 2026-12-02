@@ -27,3 +27,4 @@ pnpm-lock.yaml
 outdated.txt
 .claude
 .agents
+.github/instructions

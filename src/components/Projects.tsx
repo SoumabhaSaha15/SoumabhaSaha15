@@ -1,11 +1,16 @@
-import { type FC } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { type FC, useRef } from "react";
 import { HiExternalLink } from "react-icons/hi";
 
 import { TabIndexes, type Project, Projects as ProjectList } from "@/utils";
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 const ProjectPreview: FC<Project> = (props) => {
   return (
-    <div className="hover:aura text-accent card bg-base-100 image-full w-full max-h-full min-h-full shadow-sm transition-transform scale-95 hover:scale-100 hover:rotate-3 overflow-auto rounded-2xl duration-1000">
+    <div className="project-preview hover:aura text-accent card bg-base-100 image-full w-full max-h-full min-h-full shadow-sm transition-transform scale-95 hover:scale-100 hover:rotate-3 overflow-auto rounded-2xl duration-1000">
       <figure>
         <img src={props.image} alt={props.name} className="w-full h-full" />
       </figure>
@@ -45,13 +50,46 @@ const ProjectPreview: FC<Project> = (props) => {
   );
 };
 const Projects: React.FC = () => {
-  // const { ref, inView } = useInView({ threshold: 0.1 });
+  const projectsRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        projectsRef.current
+          ?.querySelectorAll<HTMLElement>(".project-preview")
+          .forEach((card, index) => {
+            gsap.fromTo(
+              card,
+              { autoAlpha: 0, y: 20 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.7,
+                delay: (index % 3) * 0.08,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 90%",
+                  toggleActions: "play none none reverse",
+                },
+              },
+            );
+          });
+      });
+
+      return () => media.revert();
+    },
+    { scope: projectsRef },
+  );
+
   return (
     <>
       <div className="h-16" id={TabIndexes[1]}></div>
       <div
+        ref={projectsRef}
         id={TabIndexes[1] + "content"}
-        // ref={ref}
         className="px-4 min-h-[calc(100dvh-64px)] grid auto-rows-[50dvh] grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-center place-items-center"
       >
         {ProjectList.map((item) => (

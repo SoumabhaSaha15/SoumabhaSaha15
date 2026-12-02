@@ -7,22 +7,23 @@
     "dev": "vp dev",
     "build": "tsc -b && vp build",
     "lint": "vp lint .",
+    "fmt": "vp format .",
     "clean": "rm -rf ./dist",
     "preview": "vp preview",
     "prepare": "vp config"
   },
   "dependencies": {
-    "@hookform/resolvers": "7.0.9",
+    "@gsap/react": "^2.1.2",
+    "@hookform/resolvers": "7.0.10",
     "@tailwindcss/vite": "4.3.5",
     "axios": "1.21.1",
     "clsx": "^2.1.1",
-    "oxc-transform-react": "0.156.0",
+    "gsap": "^3.15.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "7.92.0",
     "react-icons": "^5.7.0",
-    "scrollreveal": "^4.0.9",
-    "tailwind-merge": "3.7.1",
+    "tailwind-merge": "3.7.2",
     "tailwindcss": "4.3.5",
     "use-ripple-hook": "^2.0.0",
     "zod": "4.6.7"
@@ -31,16 +32,16 @@
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@types/scrollreveal": "^0.0.11",
     "@vitejs/plugin-react": "6.3.0",
     "daisyui": "5.8.3",
-    "globals": "17.14.0",
+    "globals": "17.15.0",
+    "oxc-transform-react": "0.156.0",
     "typescript": "7.0.2",
-    "vite": "8.4.0",
+    "vite": "catalog:",
     "vite-plus": "catalog:"
   },
   "engines": {
     "node": ">=24.x"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.25.1"
 }

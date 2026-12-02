@@ -1,6 +1,8 @@
-import { type FC, useEffect } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { type FC, useRef } from "react";
 import { FaGlobe } from "react-icons/fa";
-import ScrollReveal from "scrollreveal";
 import { useRipple } from "use-ripple-hook";
 
 import Certifications from "@/components/Certifications";
@@ -10,24 +12,45 @@ import Navbar from "@/components/Navbar";
 import Projects from "@/components/Projects";
 import { TabIndexes, SocialLinks } from "@/utils";
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 const App: FC = () => {
   const [ripple, event] = useRipple({ color: "currentColor" });
+  const contentRef = useRef<HTMLDivElement>(null);
 
-  useEffect(
-    () =>
-      TabIndexes.forEach((ids, index) =>
-        ScrollReveal().reveal(`#${ids}content`, {
-          delay: (index + 1) * 100,
-          reset: true,
-          easing: "ease-in-out",
-        }),
-      ),
-    [],
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        TabIndexes.forEach((ids) => {
+          gsap.fromTo(
+            `#${ids}content`,
+            { autoAlpha: 0, y: 24 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.8,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: `#${ids}content`,
+                start: "top 88%",
+                toggleActions: "play none none reverse",
+              },
+            },
+          );
+        });
+      });
+
+      return () => media.revert();
+    },
+    { scope: contentRef },
   );
+
   return (
     <>
       <Navbar />
-      <div className="min-h-dvh bg-transparent overflow-y-auto">
+      <div ref={contentRef} className="min-h-dvh bg-transparent overflow-y-auto">
         <Home />
         <Projects />
         <Certifications />
